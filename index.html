@@ -121,6 +121,17 @@ html[lang^="nan-Latn"] .bar{grid-template-columns:8.5em minmax(0,1fr) 1.5em}
 .pros h3{font-size:14px;margin-bottom:4px}
 .pros ul{margin:0;padding-inline-start:1.1em;font-size:15px}
 .article{max-width:40em;padding-bottom:16px}
+.artwrap{display:grid;grid-template-columns:minmax(0,40em) minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-items:start}
+.artwrap .article{max-width:none}
+.toc{position:sticky;top:96px;margin-top:36px;padding-inline-start:20px;border-inline-start:1px solid var(--line);max-width:280px}
+.toc p{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--soft);letter-spacing:.04em}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;position:relative;padding:6px 0;font-size:14.5px;line-height:1.5;color:var(--soft);text-decoration:none;transition:color .2s var(--ease)}
+.toc a:hover{color:var(--ink)}
+.toc a[aria-current="true"]{color:var(--ink);font-weight:700}
+.toc a[aria-current="true"]::before{content:"";position:absolute;inset-block:6px;inset-inline-start:-21px;width:3px;background:var(--acc)}
+.article h2{scroll-margin-top:96px}
+@media(max-width:1000px){.artwrap{display:block}.toc{display:none}}
 .article h2{font-size:20px;margin:36px 0 10px}
 .article p{margin:0 0 16px;font-size:16.5px;line-height:1.9}
 figure{margin:24px 0}
@@ -154,7 +165,7 @@ dialog.sheet[open]{animation:up .35s var(--ease)}
 .opt input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .opt input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line)}
-.seg .opt>span{border:0;justify-content:center;width:100%}
+.seg .opt>span{border:0;justify-content:center;width:100%;height:auto;min-height:44px;padding:6px 8px;text-align:center;line-height:1.3;white-space:nowrap}
 .seg .opt+.opt>span{border-inline-start:1px solid var(--line)}
 /* bottom tabs (mobile only) */
 .tabs{display:none}.fbtn .sm{display:none}
@@ -304,7 +315,7 @@ dialog.sheet[open]{animation:up .35s var(--ease)}
 <script>
 {
 const T={
-zh:{careRef:"洗滌標示一覽",careRefNote:"在試算表「保養方式」欄，每行可以寫代碼（例如 wash30），也可以直接寫中文說明，網站會自動配上圖示，例如「手洗」「不可漂白」「低溫熨燙」「陰乾」。",loading:"載入中…",loadErr:"資料讀取失敗，請稍後再試。",ageQ:"請問您是否已經年滿 18 歲？",ageNote:"這篇內容只適合年滿 18 歲的成年人瀏覽，請自行判斷是否繼續。",ageNo:"未滿 18 歲，離開",ageYes:"已滿 18 歲，繼續瀏覽",adultTag:"限制級內容",imgSrc:"圖片來源",official:"官網評價",reviewsN:n=>`${n} 則評論`,colors:"顏色",otherColor:"其他顏色",benefits:"商品特色",specs:"規格與材質",care:"保養方式",limits:"使用注意",buyLink:"到官網看看",test:"草稿：分數與心得是依官網資訊先擬的，實際使用後請再修改",prevImg:"上一張",nextImg:"下一張",site:"小路的好物分享",search:"搜尋商品或品牌",clearQ:"清除搜尋",cancel:"取消",back:"返回",catNav:"商品分類",tabsNav:"主選單",all:"全部",cat:{"服飾":"服飾","配件":"配件","雜貨":"雜貨","化妝品":"化妝品","食物":"食物","成人用品":"成人用品"},
+zh:{toc:"本篇段落",careRef:"洗滌標示一覽",careRefNote:"在試算表「保養方式」欄，每行可以寫代碼（例如 wash30），也可以直接寫中文說明，網站會自動配上圖示，例如「手洗」「不可漂白」「低溫熨燙」「陰乾」。",loading:"載入中…",loadErr:"資料讀取失敗，請稍後再試。",ageQ:"請問您是否已經年滿 18 歲？",ageNote:"這篇內容只適合年滿 18 歲的成年人瀏覽，請自行判斷是否繼續。",ageNo:"未滿 18 歲，離開",ageYes:"已滿 18 歲，繼續瀏覽",adultTag:"限制級內容",imgSrc:"圖片來源",official:"官網評價",reviewsN:n=>`${n} 則評論`,colors:"顏色",otherColor:"其他顏色",benefits:"商品特色",specs:"規格與材質",care:"保養方式",limits:"使用注意",buyLink:"到官網看看",test:"草稿：分數與心得是依官網資訊先擬的，實際使用後請再修改",prevImg:"上一張",nextImg:"下一張",site:"小路的好物分享",search:"搜尋商品或品牌",clearQ:"清除搜尋",cancel:"取消",back:"返回",catNav:"商品分類",tabsNav:"主選單",all:"全部",cat:{"服飾":"服飾","配件":"配件","雜貨":"雜貨","化妝品":"化妝品","食物":"食物","成人用品":"成人用品"},
 tabHome:"首頁",tabBuy:"回購",tabNo:"踩雷",tabSet:"設定",allReviews:"全部評論",buyList:"回購清單",bombs:"踩雷區",searchFor:q=>`「${q}」的搜尋結果`,
 n:n=>`${n} 篇`,filterSort:"篩選與排序",filterShort:"篩選",sortBy:"排序",sorts:{new:"最新",score:"評分高",lo:"價格低",hi:"價格高"},verdict:"評價",priceR:"價格",scoreR:"評分",p1:"500 以下",p2:"500–1,000",p3:"1,000 以上",four:"4 分以上",
 clear:"清除",show:n=>`顯示 ${n} 篇`,empty:"找不到符合的評論",clearAll:"清除篩選與搜尋",
@@ -313,7 +324,7 @@ radar:"能力雷達",stats:"能力值",proscons:"優點與缺點",pros:"優點",
 note:"範例插圖",foot:"小路的好物分享．都是自己花錢買、用過才寫",
 settings:"設定",language:"語言",theme:"外觀",system:"跟隨系統",light:"淺色",dark:"深色",done:"完成",
 toLight:"切換為淺色",toDark:"切換為深色",untr:"",rateLbl:v=>`${v} 分，滿分 5 分`},
-en:{careRef:"Care symbols",careRefNote:"In the sheet's care column, write a code (e.g. wash30) or plain text per line — the site picks the icon automatically, e.g. “hand wash”, “do not bleach”.",loading:"Loading…",loadErr:"Couldn’t load the reviews. Please try again later.",ageQ:"Are you 18 or older?",ageNote:"This review is intended for adults aged 18 and over. Please decide for yourself whether to continue.",ageNo:"No, take me back",ageYes:"Yes, I’m 18 or older",adultTag:"Adults only",imgSrc:"Image source",official:"Store rating",reviewsN:n=>`${n} reviews`,colors:"Color",otherColor:"Other color",benefits:"Key features",specs:"Specs & materials",care:"Care",limits:"Usage notes",buyLink:"View on store site",test:"Draft: scores and notes are based on the store’s product info — edit them after using it",prevImg:"Previous image",nextImg:"Next image",site:"Lu's Good Finds",search:"Search products or brands",clearQ:"Clear search",cancel:"Cancel",back:"Back",catNav:"Categories",tabsNav:"Main",all:"All",cat:{"服飾":"Clothing","配件":"Accessories","雜貨":"Home","化妝品":"Beauty","食物":"Food","成人用品":"Adult"},
+en:{toc:"On this page",careRef:"Care symbols",careRefNote:"In the sheet's care column, write a code (e.g. wash30) or plain text per line — the site picks the icon automatically, e.g. “hand wash”, “do not bleach”.",loading:"Loading…",loadErr:"Couldn’t load the reviews. Please try again later.",ageQ:"Are you 18 or older?",ageNote:"This review is intended for adults aged 18 and over. Please decide for yourself whether to continue.",ageNo:"No, take me back",ageYes:"Yes, I’m 18 or older",adultTag:"Adults only",imgSrc:"Image source",official:"Store rating",reviewsN:n=>`${n} reviews`,colors:"Color",otherColor:"Other color",benefits:"Key features",specs:"Specs & materials",care:"Care",limits:"Usage notes",buyLink:"View on store site",test:"Draft: scores and notes are based on the store’s product info — edit them after using it",prevImg:"Previous image",nextImg:"Next image",site:"Lu's Good Finds",search:"Search products or brands",clearQ:"Clear search",cancel:"Cancel",back:"Back",catNav:"Categories",tabsNav:"Main",all:"All",cat:{"服飾":"Clothing","配件":"Accessories","雜貨":"Home","化妝品":"Beauty","食物":"Food","成人用品":"Adult"},
 tabHome:"Home",tabBuy:"Rebuy",tabNo:"Regrets",tabSet:"Settings",allReviews:"All reviews",buyList:"Would rebuy",bombs:"Regrets",searchFor:q=>`Results for “${q}”`,
 n:n=>`${n}`,filterSort:"Filter & sort",filterShort:"Filter",sortBy:"Sort",sorts:{new:"Newest",score:"Top rated",lo:"Price ↑",hi:"Price ↓"},verdict:"Verdict",priceR:"Price",scoreR:"Rating",p1:"Under 500",p2:"500–1,000",p3:"Over 1,000",four:"4 and up",
 clear:"Clear",show:n=>`Show ${n}`,empty:"No reviews match",clearAll:"Clear filters and search",
@@ -322,7 +333,7 @@ radar:"Stat radar",stats:"Stats",proscons:"Pros and cons",pros:"Pros",cons:"Cons
 note:"Sample illustration",foot:"Lu's Good Finds · bought with my own money, used before reviewed",
 settings:"Settings",language:"Language",theme:"Appearance",system:"System",light:"Light",dark:"Dark",done:"Done",
 toLight:"Switch to light",toDark:"Switch to dark",untr:"This review hasn’t been translated yet.",rateLbl:v=>`${v} out of 5`},
-han:{careRef:"洗衫標示一覽",careRefNote:"佇試算表「保養方式」欄，逐逝會使寫代碼（像 wash30），嘛會使直接寫中文，網站會家己配圖示。",loading:"載入中…",loadErr:"資料讀無著，請小等閣試。",ageQ:"請問你敢已經滿 18 歲？",ageNote:"這篇內容干焦適合滿 18 歲的大人看，請家己判斷欲繼續看無。",ageNo:"猶未滿 18 歲，離開",ageYes:"已經滿 18 歲，繼續看",adultTag:"限制級內容",imgSrc:"圖片來源",official:"官網評價",reviewsN:n=>`${n} 則評論`,colors:"色水",otherColor:"其他色水",benefits:"商品特色",specs:"規格佮材質",care:"保養方式",limits:"使用注意",buyLink:"去官網看覓",test:"草稿：分數佮心得是照官網資料先寫的，實際用過了後才閣改",prevImg:"頂一張",nextImg:"後一張",site:"小路的好物分享",search:"揣商品抑是品牌",clearQ:"清掉",cancel:"取消",back:"轉去",catNav:"商品分類",tabsNav:"主選單",all:"全部",cat:{"服飾":"衫褲","配件":"配件","雜貨":"雜貨","化妝品":"化妝品","食物":"食物","成人用品":"成人用品"},
+han:{toc:"這篇的段落",careRef:"洗衫標示一覽",careRefNote:"佇試算表「保養方式」欄，逐逝會使寫代碼（像 wash30），嘛會使直接寫中文，網站會家己配圖示。",loading:"載入中…",loadErr:"資料讀無著，請小等閣試。",ageQ:"請問你敢已經滿 18 歲？",ageNote:"這篇內容干焦適合滿 18 歲的大人看，請家己判斷欲繼續看無。",ageNo:"猶未滿 18 歲，離開",ageYes:"已經滿 18 歲，繼續看",adultTag:"限制級內容",imgSrc:"圖片來源",official:"官網評價",reviewsN:n=>`${n} 則評論`,colors:"色水",otherColor:"其他色水",benefits:"商品特色",specs:"規格佮材質",care:"保養方式",limits:"使用注意",buyLink:"去官網看覓",test:"草稿：分數佮心得是照官網資料先寫的，實際用過了後才閣改",prevImg:"頂一張",nextImg:"後一張",site:"小路的好物分享",search:"揣商品抑是品牌",clearQ:"清掉",cancel:"取消",back:"轉去",catNav:"商品分類",tabsNav:"主選單",all:"全部",cat:{"服飾":"衫褲","配件":"配件","雜貨":"雜貨","化妝品":"化妝品","食物":"食物","成人用品":"成人用品"},
 tabHome:"首頁",tabBuy:"閣買",tabNo:"踏雷",tabSet:"設定",allReviews:"全部評論",buyList:"會閣買的物件",bombs:"踏雷區",searchFor:q=>`「${q}」揣著的結果`,
 n:n=>`${n} 篇`,filterSort:"篩選佮排序",filterShort:"篩選",sortBy:"排序",sorts:{new:"上新",score:"分數上懸",lo:"價數上俗",hi:"價數上貴"},verdict:"評價",priceR:"價數",scoreR:"分數",p1:"500 以下",p2:"500–1,000",p3:"1,000 以上",four:"4 分以上",
 clear:"清掉",show:n=>`看 ${n} 篇`,empty:"揣無合的評論",clearAll:"全部清掉",
@@ -331,7 +342,7 @@ radar:"能力雷達",stats:"能力值",proscons:"好處佮缺點",pros:"好處",
 note:"範例圖",foot:"小路的好物分享．攏是家己出錢買、用過才寫",untr:"這篇猶未翻做台語，先用華語。",
 settings:"設定",language:"語言",theme:"外觀",system:"綴系統",light:"淡色",dark:"深色",done:"好矣",
 toLight:"換做淡色",toDark:"換做深色",rateLbl:v=>`${v} 分，上懸 5 分`},
-poj:{careRef:"Sé-saⁿ piau-sī it-lám",careRefNote:"Tī chhì-sǹg-pió “保養方式” hit nôa, ta̍k chōa ē-sái siá tāi-bé (ná wash30), mā ē-sái ti̍t-chiap siá Tiong-bûn, bāng-chām ē ka-tī phòe tô͘-sī.",loading:"Teh tha̍k chu-liāu…",loadErr:"Chu-liāu tha̍k bô--tio̍h, chhiáⁿ sió-tán koh chhì.",ageQ:"Chhiáⁿ-m̄g lí kám í-keng móa 18 hòe?",ageNote:"Chit phiⁿ lōe-iông kan-na sek-ha̍p móa 18 hòe ê tōa-lâng khòaⁿ, chhiáⁿ ka-tī phòaⁿ-tōan beh kè-sio̍k khòaⁿ--bô.",ageNo:"Iáu-bē móa 18 hòe, lī-khui",ageYes:"Í-keng móa 18 hòe, kè-sio̍k khòaⁿ",adultTag:"Hān-chè-kip lōe-iông",imgSrc:"Tô͘-phìⁿ lâi-goân",official:"Koaⁿ-bāng phêng-kè",reviewsN:n=>`${n} chek phêng-lūn`,colors:"Sek-chúi",otherColor:"Kî-thai sek-chúi",benefits:"Siong-phín te̍k-sek",specs:"Kui-keh kap châi-chit",care:"Pó-ióng hong-sek",limits:"Sú-iōng chù-ì",buyLink:"Khì koaⁿ-bāng khòaⁿ-māi",test:"Chháu-kó: hun-sò͘ kap sim-tek sī chiàu koaⁿ-bāng chu-liāu seng siá--ê, si̍t-chè iōng--kòe liáu-āu chiah koh kái",prevImg:"Téng chi̍t tiuⁿ",nextImg:"Āu chi̍t tiuⁿ",site:"Sió-lō͘ ê Hó-mi̍h Hun-hióng",search:"Chhōe siong-phín ia̍h-sī phín-pâi",clearQ:"Chheng-tiāu",cancel:"Chhú-siau",back:"Tńg--khì",catNav:"Siong-phín hun-lūi",tabsNav:"Chú soán-toaⁿ",all:"Choân-pō͘",cat:{"服飾":"Saⁿ-khò͘","配件":"Phòe-kiāⁿ","雜貨":"Cha̍p-hòe","化妝品":"Hòa-chng-phín","食物":"Chia̍h-mi̍h","成人用品":"Sêng-jîn iōng-phín"},
+poj:{toc:"Chit phiⁿ ê tōaⁿ-lo̍k",careRef:"Sé-saⁿ piau-sī it-lám",careRefNote:"Tī chhì-sǹg-pió “保養方式” hit nôa, ta̍k chōa ē-sái siá tāi-bé (ná wash30), mā ē-sái ti̍t-chiap siá Tiong-bûn, bāng-chām ē ka-tī phòe tô͘-sī.",loading:"Teh tha̍k chu-liāu…",loadErr:"Chu-liāu tha̍k bô--tio̍h, chhiáⁿ sió-tán koh chhì.",ageQ:"Chhiáⁿ-m̄g lí kám í-keng móa 18 hòe?",ageNote:"Chit phiⁿ lōe-iông kan-na sek-ha̍p móa 18 hòe ê tōa-lâng khòaⁿ, chhiáⁿ ka-tī phòaⁿ-tōan beh kè-sio̍k khòaⁿ--bô.",ageNo:"Iáu-bē móa 18 hòe, lī-khui",ageYes:"Í-keng móa 18 hòe, kè-sio̍k khòaⁿ",adultTag:"Hān-chè-kip lōe-iông",imgSrc:"Tô͘-phìⁿ lâi-goân",official:"Koaⁿ-bāng phêng-kè",reviewsN:n=>`${n} chek phêng-lūn`,colors:"Sek-chúi",otherColor:"Kî-thai sek-chúi",benefits:"Siong-phín te̍k-sek",specs:"Kui-keh kap châi-chit",care:"Pó-ióng hong-sek",limits:"Sú-iōng chù-ì",buyLink:"Khì koaⁿ-bāng khòaⁿ-māi",test:"Chháu-kó: hun-sò͘ kap sim-tek sī chiàu koaⁿ-bāng chu-liāu seng siá--ê, si̍t-chè iōng--kòe liáu-āu chiah koh kái",prevImg:"Téng chi̍t tiuⁿ",nextImg:"Āu chi̍t tiuⁿ",site:"Sió-lō͘ ê Hó-mi̍h Hun-hióng",search:"Chhōe siong-phín ia̍h-sī phín-pâi",clearQ:"Chheng-tiāu",cancel:"Chhú-siau",back:"Tńg--khì",catNav:"Siong-phín hun-lūi",tabsNav:"Chú soán-toaⁿ",all:"Choân-pō͘",cat:{"服飾":"Saⁿ-khò͘","配件":"Phòe-kiāⁿ","雜貨":"Cha̍p-hòe","化妝品":"Hòa-chng-phín","食物":"Chia̍h-mi̍h","成人用品":"Sêng-jîn iōng-phín"},
 tabHome:"Siú-ia̍h",tabBuy:"Koh bé",tabNo:"Ta̍h lûi",tabSet:"Siat-tēng",allReviews:"Choân-pō͘ phêng-lūn",buyList:"Ē koh bé ê mi̍h-kiāⁿ",bombs:"Ta̍h-lûi khu",searchFor:q=>`“${q}” chhōe--tio̍h ê kiat-kó`,
 n:n=>`${n} phiⁿ`,filterSort:"Thai-soán kap pâi-sū",filterShort:"Thai-soán",sortBy:"Pâi-sū",sorts:{new:"Siōng sin",score:"Hun-sò͘ siōng koân",lo:"Kè-siàu siōng sio̍k",hi:"Kè-siàu siōng kùi"},verdict:"Phêng-kè",priceR:"Kè-siàu",scoreR:"Hun-sò͘",p1:"500 í-hā",p2:"500–1,000",p3:"1,000 í-siōng",four:"4 hun í-siōng",
 clear:"Chheng-tiāu",show:n=>`Khòaⁿ ${n} phiⁿ`,empty:"Chhōe bô ha̍p ê phêng-lūn",clearAll:"Choân-pō͘ chheng-tiāu",
@@ -340,7 +351,7 @@ radar:"Lêng-le̍k lûi-ta̍t",stats:"Lêng-le̍k-ta̍t",proscons:"Hó-chhù kap
 note:"Hoān-lē tô͘",foot:"Sió-lō͘ ê Hó-mi̍h Hun-hióng · Lóng sī ka-tī chhut-chîⁿ bé, iōng--kòe chiah siá",untr:"Chit phiⁿ iáu-bē hoan chò Tâi-gí, seng iōng Hôa-gí.",
 settings:"Siat-tēng",language:"Gí-giân",theme:"Gōa-koan",system:"Tòe hē-thóng",light:"Tām-sek",dark:"Chhim-sek",done:"Hó--ah",
 toLight:"Ōaⁿ chò tām-sek",toDark:"Ōaⁿ chò chhim-sek",rateLbl:v=>`${v} hun, siōng koân 5 hun`},
-hl:{careRef:"洗衫標示一覽",careRefNote:"Tī試算表「保養方式」欄，逐逝ē-sái寫代碼（像 wash30），mā ē-sái直接寫中文，網站ē家己配圖示。",loading:"載入中…",loadErr:"資料讀無著，請小等koh試。",ageQ:"請問你kám已經滿18歲？",ageNote:"這篇內容kan-na適合滿18歲ê大人看，請家己判斷beh繼續看無。",ageNo:"猶未滿18歲，離開",ageYes:"已經滿18歲，繼續看",adultTag:"限制級內容",imgSrc:"圖片來源",official:"官網評價",reviewsN:n=>`${n}則評論`,colors:"色水",otherColor:"其他色水",benefits:"商品特色",specs:"規格kap材質",care:"保養方式",limits:"使用注意",buyLink:"去官網看覓",test:"草稿：分數kap心得是照官網資料先寫ê，實際用過了後才koh改",prevImg:"頂一張",nextImg:"後一張",site:"小路ê好物分享",search:"揣商品ia̍h-sī品牌",clearQ:"清掉",cancel:"取消",back:"轉去",catNav:"商品分類",tabsNav:"主選單",all:"全部",cat:{"服飾":"衫褲","配件":"配件","雜貨":"雜貨","化妝品":"化妝品","食物":"食物","成人用品":"成人用品"},
+hl:{toc:"這篇ê段落",careRef:"洗衫標示一覽",careRefNote:"Tī試算表「保養方式」欄，逐逝ē-sái寫代碼（像 wash30），mā ē-sái直接寫中文，網站ē家己配圖示。",loading:"載入中…",loadErr:"資料讀無著，請小等koh試。",ageQ:"請問你kám已經滿18歲？",ageNote:"這篇內容kan-na適合滿18歲ê大人看，請家己判斷beh繼續看無。",ageNo:"猶未滿18歲，離開",ageYes:"已經滿18歲，繼續看",adultTag:"限制級內容",imgSrc:"圖片來源",official:"官網評價",reviewsN:n=>`${n}則評論`,colors:"色水",otherColor:"其他色水",benefits:"商品特色",specs:"規格kap材質",care:"保養方式",limits:"使用注意",buyLink:"去官網看覓",test:"草稿：分數kap心得是照官網資料先寫ê，實際用過了後才koh改",prevImg:"頂一張",nextImg:"後一張",site:"小路ê好物分享",search:"揣商品ia̍h-sī品牌",clearQ:"清掉",cancel:"取消",back:"轉去",catNav:"商品分類",tabsNav:"主選單",all:"全部",cat:{"服飾":"衫褲","配件":"配件","雜貨":"雜貨","化妝品":"化妝品","食物":"食物","成人用品":"成人用品"},
 tabHome:"首頁",tabBuy:"閣買",tabNo:"踏雷",tabSet:"設定",allReviews:"全部評論",buyList:"Ē閣買ê物件",bombs:"踏雷區",searchFor:q=>`「${q}」揣--tio̍h ê結果`,
 n:n=>`${n} 篇`,filterSort:"篩選kap排序",filterShort:"篩選",sortBy:"排序",sorts:{new:"上新",score:"分數上懸",lo:"價數上俗",hi:"價數上貴"},verdict:"評價",priceR:"價數",scoreR:"分數",p1:"500 以下",p2:"500–1,000",p3:"1,000 以上",four:"4分以上",
 clear:"清掉",show:n=>`看 ${n} 篇`,empty:"揣無ha̍p ê評論",clearAll:"全部清掉",
@@ -626,14 +637,26 @@ function review(it){if(it.adult&&!adultOK){cur=it;gate(it);return}cur=it;
    ${it.mats?`<details><summary>${T0.specs}${IC.chev}</summary><table class="mat">${it.mats.map(([a,b])=>`<tr><th scope="row">${esc(tx(a))}</th><td>${esc(tx(b))}</td></tr>`).join("")}</table></details>`:""}
    ${it.care?`<details><summary>${T0.care}${IC.chev}</summary><ul class="care">${it.care.map(([k,l])=>`<li>${CAREI[k]?`<svg viewBox="0 0 32 32" aria-hidden="true">${CAREI[k]}</svg>`:`<span class="noico"></span>`}${esc(tx(l))}</li>`).join("")}</ul></details>`:""}
    ${it.limits?`<details><summary>${T0.limits}${IC.chev}</summary><p>${esc(tx(it.limits))}</p></details>`:""}</div>`:""}
-  <article class="sec article">${mdHtml(it)}
-   ${it.later?`<h2>${T0.later}</h2><div class="later"><b>${esc(tx(it.later)[0])}</b><p>${esc(tx(it.later)[1])}</p></div>`:""}</article>
+  <div class="sec artwrap"><article class="article">${mdHtml(it)}
+   ${it.later?`<h2>${T0.later}</h2><div class="later"><b>${esc(tx(it.later)[0])}</b><p>${esc(tx(it.later)[1])}</p></div>`:""}</article><nav class="toc" id="toc" aria-label="${T0.toc}" hidden></nav></div>
   <section class="sec rel" aria-labelledby="h-rel"><h2 id="h-rel">${T0.related}</h2><ul class="grid">${rel.map(card).join("")}</ul></section></div>`;
   const gt=$("gt");if(gt){const n=(it.photos||it.gallery).length,upd=()=>{const i=Math.min(n-1,Math.max(0,Math.round(gt.scrollLeft/(gt.clientWidth||1))));$("gc").textContent=`${i+1} / ${n}`};
    gt.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});
    app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>gt.scrollBy({left:(+b.dataset.g)*gt.clientWidth,behavior:"smooth"}));
    gt.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();gt.scrollBy({left:(e.key==="ArrowRight"?1:-1)*gt.clientWidth,behavior:"smooth"})}}}
   app.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();st={...st,cat:a.dataset.go,vs:[]};goHome()});
+  buildToc(T0);
+}
+let tocObs=null;
+function buildToc(T0){const nav=$("toc");if(tocObs){tocObs.disconnect();tocObs=null}if(!nav)return;
+  const hs=[...app.querySelectorAll(".article h2")];if(hs.length<3)return;
+  hs.forEach((h,i)=>h.id="sec-"+(i+1));
+  nav.innerHTML=`<p>${T0.toc}</p><ol>${hs.map(h=>`<li><a href="#" data-sec="${h.id}">${esc(h.textContent)}</a></li>`).join("")}</ol>`;nav.hidden=false;
+  const links=[...nav.querySelectorAll("a")],set=id=>links.forEach(a=>a.setAttribute("aria-current",a.dataset.sec===id?"true":"false"));
+  links.forEach(a=>a.onclick=e=>{e.preventDefault();const h=$(a.dataset.sec);h.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});set(a.dataset.sec)});
+  set(hs[0].id);
+  tocObs=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(v)set(v.target.id)},{rootMargin:"-96px 0px -65% 0px"});
+  hs.forEach(h=>tocObs.observe(h));
 }
 
 /* ---------- 讀資料 ---------- */
