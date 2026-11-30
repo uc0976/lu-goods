@@ -671,7 +671,9 @@ const pair=line=>{const m=String(line).match(/^(.*?)[：:](.*)$/);return m?[m[1]
 const yes=v=>/^(y|yes|是|true|1|v|✓)$/i.test(String(v??"").trim());
 const normDate=v=>{const m=String(v??"").match(/(\d{4})\D+(\d{1,2})/);return m?`${m[1]}-${m[2].padStart(2,"0")}`:""};
 async function fetchCSV(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error(r.status+" "+url);
-  return Papa.parse(await r.text(),{header:true,skipEmptyLines:true}).data}
+  const rows=Papa.parse(await r.text(),{header:false,skipEmptyLines:true}).data;if(!rows.length)return[];
+  const head=rows[0].map(h=>String(h??"").replace(/^\uFEFF/,"").trim());
+  return rows.slice(1).map(row=>{const o={};head.forEach((h,i)=>{if(h&&!(h in o))o[h]=row[i]??""});return o})}
 const gviz=name=>`https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}`;
 function buildItems(rows,trs){
   const tr={};trs.forEach(r=>{const id=String(r.id||"").trim(),lg=String(r["語言"]||"").trim().toLowerCase();if(id&&lg)(tr[id]=tr[id]||{})[lg]=r});
