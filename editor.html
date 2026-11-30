@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>心得編輯器｜小路的好物分享</title>
+<title>心得編輯器｜有路用</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
@@ -128,6 +128,14 @@ html[lang^="nan-Latn"] .bar{grid-template-columns:8.5em minmax(0,1fr) 1.5em}
 .pros h3{font-size:14px;margin-bottom:4px}
 .pros ul{margin:0;padding-inline-start:1.1em;font-size:15px}
 .article{max-width:40em;padding-bottom:16px}
+.zone{display:inline-flex;align-items:center;gap:4px;flex:none;margin-inline-start:10px;padding:3px 8px 3px 10px;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;line-height:1.4}
+.zone svg{width:14px;height:14px;color:var(--soft)}
+.zone:hover{border-color:var(--soft)}
+.zone[hidden]{display:none}
+.zone .zs{display:none}
+.logo span{overflow:hidden;text-overflow:ellipsis}
+.logo{min-width:0;flex:0 1 auto}
+@media(max-width:1000px){.zone{margin-inline-start:6px;padding:2px 6px 2px 8px}.zone .zl{display:none}.zone .zs{display:inline}}
 .artwrap{display:grid;grid-template-columns:minmax(0,40em) minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-items:start}
 .artwrap .article{max-width:none}
 .toc{position:sticky;top:96px;margin-top:36px;padding-inline-start:20px;border-inline-start:1px solid var(--line);max-width:280px}
@@ -152,6 +160,8 @@ figcaption{font-weight:600;font-size:13px;color:var(--soft);margin-top:8px}
 .rel h2{font-size:18px;margin-bottom:16px}
 .rel .grid{padding:0}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;font-weight:600;color:var(--soft)}
+footer p{margin:0}
+footer .fnote{margin-top:6px;font-weight:500}
 /* sheets */
 dialog.sheet{border:0;padding:0;background:var(--card);color:var(--ink);width:min(440px,100vw);max-height:min(88vh,760px);box-shadow:0 20px 60px -20px rgba(0,0,0,.4)}
 dialog.sheet::backdrop{background:rgba(20,18,16,.45)}
@@ -187,7 +197,7 @@ dialog.sheet[open]{animation:up .35s var(--ease)}
  .top.searching .logo,.top.searching .msearch{display:none}
  .top.searching .sbox{display:flex;max-width:none;border:0;background:var(--panel);margin-inline-start:4px}
  .top.searching .cancel{display:inline-flex}
- body.detail .logo,body.detail .msearch{display:none}
+ body.detail .logo,body.detail .msearch,body.detail .zone{display:none}
  body.detail .back,body.detail .mtitle{display:inline-flex}
  .mtitle{flex:1;font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important;visibility:hidden}
  body.detail .mtitle{visibility:visible}
