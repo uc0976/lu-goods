@@ -225,7 +225,7 @@ dialog.sheet[open]{animation:up .35s var(--ease)}
 .off{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--soft)}.off b{color:var(--ink)}
 .colors{margin-top:10px;font-size:14px;font-weight:600;color:var(--soft);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .sw{display:flex;gap:8px}.sw i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
-.sw i.on{outline:2px solid var(--ink);outline-offset:2px}
+
 .gal1{grid-area:a;align-self:start}.gwin{position:relative}
 .gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:2px}
 .gtrack::-webkit-scrollbar{display:none}
@@ -662,6 +662,10 @@ function buildToc(T0){const nav=$("toc");if(tocObs){tocObs.disconnect();tocObs=n
 /* ---------- 讀資料 ---------- */
 const VERD={"會回購":"buy","還可以":"meh","踩雷":"no",buy:"buy",meh:"meh",no:"no"};
 const LANGS4=["en","han","poj","hl"];
+const HEX=/#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3})\b/gi;
+const noHex=v=>String(v).replace(HEX,"").replace(/[`]/g,"").replace(/\s+/g," ").trim();
+const swatch=h=>{if(!h.length)return"#cccccc";if(h.length===1)return h[0];const n=h.length;
+  return`linear-gradient(135deg,${h.map((x,i)=>`${x} ${(i*100/n).toFixed(1)}% ${((i+1)*100/n).toFixed(1)}%`).join(",")})`};
 const splitLines=v=>String(v??"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
 const pair=line=>{const m=String(line).match(/^(.*?)[：:](.*)$/);return m?[m[1].trim(),m[2].trim()]:[String(line).trim(),""]};
 const yes=v=>/^(y|yes|是|true|1|v|✓)$/i.test(String(v??"").trim());
@@ -680,8 +684,8 @@ function buildItems(rows,trs){
       return z.map((p,i)=>{const h={zh:p[0]},b={zh:p[1]};LANGS4.forEach(l=>{const t2=trLines(col,l)[i];if(t2){const q=pair(t2);h[l]=q[0];b[l]=q[1]}});return[h,b]})};
     const st=splitLines(r["能力值"]).map((line,i)=>{const m=line.match(/^(.*?)\s*[=＝:：]\s*(\d+(?:\.\d+)?)\s*$/);const label={zh:m?m[1]:line};
       LANGS4.forEach(l=>{const t2=trLines("能力值名稱",l)[i];if(t2)label[l]=t2});return[label,null,Math.max(0,Math.min(5,m?+m[2]:0))]}).filter(x=>x[0].zh);
-    const colors=splitLines(r["顏色"]).map((line,i)=>{const m=line.match(/^(.*?)\s*(#[0-9a-f]{3,8})?$/i);const c={c:(m&&m[2])||"#cccccc"};const nm=(m&&m[1]||"").trim();
-      if(nm){c.zh=nm;LANGS4.forEach(l=>{const t2=trLines("顏色",l)[i];if(t2)c[l]=t2})}return c});
+    const colors=splitLines(r["顏色"]).map((line,i)=>{const c={c:swatch(line.match(HEX)||[])};const nm=noHex(line);
+      if(nm){c.zh=nm;LANGS4.forEach(l=>{const t2=noHex(trLines("顏色",l)[i]||"");if(t2)c[l]=t2})}return c});
     const care=splitLines(r["保養方式"]).map((line,i)=>{const p=pair(line);const code=CAREI[p[0]]?p[0]:CAREI[line]?line:careCode(line);const o={zh:CAREI[p[0]]?(p[1]||CARE[p[0]][1].zh):CAREI[line]?CARE[line][1].zh:line};
       if(CARE[code])o.en=CARE[code][1].en;
       LANGS4.forEach(l=>{const t2=trLines("保養方式",l)[i];if(t2)o[l]=t2});return[code,o]});
