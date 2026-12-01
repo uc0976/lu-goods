@@ -482,7 +482,7 @@ const t=()=>T[L],tx=o=>o==null?"":typeof o==="string"?o:empty(o[L])?(o.zh??""):o
 const score=it=>Math.round(it.st.reduce((a,s)=>a+s[2],0)/it.st.length*10)/10;
 const grade=s=>s>=4.5?"S":s>=4?"A":s>=3?"B":s>=2?"C":"D";
 const money=n=>"NT$ "+n.toLocaleString("en-US");
-const dateTx=d=>{const[y,m]=d.split("-").map(Number);return t().date(y,m)};
+const dateTx=d=>{const[y,m]=String(d||"").split("-").map(Number);return y&&m?t().date(y,m):"—"};
 const stars=v=>`<span class="stars" role="img" aria-label="${esc(t().rateLbl(v))}"><span class="bg">${STAR.repeat(5)}</span><span class="fg" style="width:${v/5*100}%">${STAR.repeat(5)}</span></span>`;
 const art=(key,o={})=>`<div class="art${o.alt?" alt":""}"><svg viewBox="0 0 120 120" aria-hidden="true">${ART[key]||ART.tin}</svg>${o.rk?`<span class="rk ${o.rk}" title="${t().grade} ${o.rk}">${o.rk}</span>`:""}</div>`;
 const photo=(k,alt,rk)=>`<div class="art photo"><img src="${esc(k)}" loading="lazy" alt="${esc(alt)}" decoding="async">${rk?`<span class="rk ${rk}" title="${t().grade} ${rk}">${rk}</span>`:""}</div>`;
