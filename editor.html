@@ -132,10 +132,10 @@ html[lang^="nan-Latn"] .bar{grid-template-columns:8.5em minmax(0,1fr) 1.5em}
 .zone svg{width:14px;height:14px;color:var(--soft)}
 .zone:hover{border-color:var(--soft)}
 .zone[hidden]{display:none}
-.zone .zs{display:none}
+.zone .zl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .logo span{overflow:hidden;text-overflow:ellipsis}
 .logo{min-width:0;flex:0 1 auto}
-@media(max-width:1000px){.zone{margin-inline-start:6px;padding:2px 6px 2px 8px}.zone .zl{display:none}.zone .zs{display:inline}}
+@media(max-width:1000px){.zone{margin-inline-start:6px;padding:2px 6px 2px 8px}}
 .artwrap{display:grid;grid-template-columns:minmax(0,40em) minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-items:start}
 .artwrap .article{max-width:none}
 .toc{position:sticky;top:96px;margin-top:36px;padding-inline-start:20px;border-inline-start:1px solid var(--line);max-width:280px}
