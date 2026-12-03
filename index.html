@@ -522,7 +522,7 @@ function filtered(){
   const s=st.q.trim().toLowerCase();
   const a=ITEMS.filter(i=>(!st.cat||i.cat===st.cat)&&(!st.vs.length||st.vs.includes(i.v))
     &&(!st.pr||(st.pr==="p1"?i.price<500:st.pr==="p2"?i.price>=500&&i.price<=1000:i.price>1000))
-    &&(!st.min4||score(i)>=4)&&(!s||[...Object.values(i.name),i.brand].join(" ").toLowerCase().includes(s)));
+    &&(!st.min4||score(i)>=4)&&(!s||[...Object.values(i.name),i.brand,...Object.values(i.store),...i.kw].join(" ").toLowerCase().includes(s)));
   return a.sort({new:(x,y)=>y.date.localeCompare(x.date),score:(x,y)=>score(y)-score(x),lo:(x,y)=>x.price-y.price,hi:(x,y)=>y.price-x.price}[st.sort]);
 }
 const nFilters=()=>(st.vs.length&&scope().startsWith("v-")?0:st.vs.length)+(st.pr?1:0)+(st.min4?1:0)+(st.sort!=="new"?1:0);
@@ -715,7 +715,7 @@ function buildItems(rows,trs){
     const cat0=String(r["分類"]??"").trim()||"雜貨",cat=/^(化妝品|保養品|美妝保養)$/.test(cat0)?"美容保養":cat0;
     return {id,cat,v:VERD[String(r["評價"]??"").trim()]||"meh",adult:yes(r["限制級"]),test:yes(r["草稿"]),
       brand:String(r["品牌"]??"").trim(),price:+String(r["價格"]??"").replace(/[^\d.]/g,"")||0,date:normDate(r["購入"]),
-      name:txt("名稱"),one:txt("一句話結論"),store:txt("通路"),st:st.length?st:[[{zh:"—"},null,0]],
+      name:txt("名稱"),one:txt("一句話結論"),store:txt("通路"),kw:String(r["關鍵字"]??"").split(/[,，、\n]+/).map(x=>x.trim()).filter(Boolean),st:st.length?st:[[{zh:"—"},null,0]],
       pros:listObj("優點"),cons:listObj("缺點"),colors:colors.length?colors:null,feats:pairs("商品特色"),mats:pairs("規格與材質"),
       care:care.length?care:null,limits:String(r["使用注意"]??"").trim()?txt("使用注意"):null,
       art:String(r["插圖"]??"").trim()||"tin",photos:photos.length?photos:null,credit:String(r["圖片來源"]??"").trim()?txt("圖片來源"):null,md,later};
